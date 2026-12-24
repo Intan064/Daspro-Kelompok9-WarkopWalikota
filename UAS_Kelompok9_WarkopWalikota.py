@@ -219,4 +219,54 @@ def nona_tutup_kasir():
 
 
 def nona_program_kasir():
-    pass
+    nona_pilihan = ""
+
+    print("========================================")
+    print("       SISTEM KASIR WARKOP WALIKOTA")
+    print("              KELOMPOK 6")
+    print("========================================")
+
+    while nona_pilihan != "2":
+        print("\n========== MENU UTAMA ==========")
+        print("1. Transaksi Baru")
+        print("2. Tutup Kasir")
+
+        nona_pilihan = input("Pilih menu: ")
+
+        if nona_pilihan == "1":
+            (nona_jumlah_pesanan, nona_subtotal, nona_total_porsi,
+             nona_ada_es_teh, nona_status) = intan_proses_pesanan()
+
+            if nona_status == 1:
+                nona_kode_voucher = input(
+                    "Masukkan kode voucher (kosongkan jika tidak ada): "
+                )
+                nona_voucher_valid = intan_cek_voucher(nona_kode_voucher)
+
+                if nona_voucher_valid == True:
+                    print("Voucher berhasil digunakan.")
+                else:
+                    print("Voucher tidak valid atau tidak digunakan.")
+
+                (nona_diskon_khusus, nona_diskon_voucher,
+                 nona_pajak, nona_total_bayar) = nona_hitung_diskon_pajak(
+                    nona_subtotal,
+                    nona_voucher_valid,
+                    nona_ada_es_teh
+                )
+
+                intan_cetak_struk(
+                    nona_jumlah_pesanan,
+                    nona_subtotal,
+                    nona_diskon_khusus,
+                    nona_diskon_voucher,
+                    nona_pajak,
+                    nona_total_bayar
+                )
+
+        elif nona_pilihan == "2":
+            nona_tutup_kasir()
+            print("Kasir berhasil ditutup.")
+
+        else:
+            print("Pilihan tidak tersedia.")
