@@ -25,7 +25,89 @@ daftar_stok = [10, 8, 5, 12]
 
 
 def intan_proses_pesanan():
-    pass
+    intan_jumlah_pesanan = [0, 0, 0, 0]
+    intan_subtotal = 0
+    intan_total_porsi = 0
+    intan_ada_es_teh = 0
+    intan_selesai_memilih = 0
+
+    print("\n========== MENU WARKOP WALIKOTA ==========")
+
+    for intan_i in range(len(daftar_kode)):
+        print(daftar_kode[intan_i], ".", daftar_nama_menu[intan_i],
+              "Rp", daftar_harga[intan_i],
+              "Stok:", daftar_stok[intan_i])
+
+    print("\nMasukkan kode 0 jika pesanan sudah selesai.")
+
+    while intan_selesai_memilih == 0:
+        intan_kode_input = input("\nMasukkan kode menu: ")
+
+        if intan_kode_input.isdecimal():
+            intan_kode = int(intan_kode_input)
+
+            if intan_kode == 0:
+                intan_selesai_memilih = 1
+
+            elif intan_kode >= 1 and intan_kode <= len(daftar_kode):
+                intan_indeks = intan_kode - 1
+                intan_sisa_stok = daftar_stok[intan_indeks] - intan_jumlah_pesanan[intan_indeks]
+
+                if intan_sisa_stok > 0:
+                    intan_jumlah_input = input("Masukkan jumlah porsi: ")
+
+                    if intan_jumlah_input.isdecimal():
+                        intan_jumlah = int(intan_jumlah_input)
+
+                        if intan_jumlah > 0:
+                            if intan_jumlah <= intan_sisa_stok:
+                                intan_jumlah_pesanan[intan_indeks] = intan_jumlah_pesanan[intan_indeks] + intan_jumlah
+                                intan_subtotal = intan_subtotal + (daftar_harga[intan_indeks] * intan_jumlah)
+                                intan_total_porsi = intan_total_porsi + intan_jumlah
+
+                                if intan_kode == 2:
+                                    intan_ada_es_teh = 1
+
+                                print("Pesanan ditambahkan.")
+                                print("Sisa stok yang masih dapat dipesan:",
+                                      intan_sisa_stok - intan_jumlah)
+                            else:
+                                print("Jumlah melebihi stok yang tersedia.")
+                        else:
+                            print("Jumlah porsi harus lebih dari 0.")
+                    else:
+                        print("Jumlah harus berupa angka.")
+                else:
+                    print("Stok menu tersebut sudah habis.")
+            else:
+                print("Kode menu tidak tersedia.")
+        else:
+            print("Kode menu harus berupa angka.")
+
+    if intan_total_porsi == 0:
+        print("Tidak ada pesanan.")
+        return intan_jumlah_pesanan, 0, 0, 0, 0
+
+    print("\n========== RINGKASAN PESANAN ==========")
+
+    for intan_i in range(len(daftar_kode)):
+        if intan_jumlah_pesanan[intan_i] > 0:
+            print(daftar_nama_menu[intan_i], "x", intan_jumlah_pesanan[intan_i])
+
+    print("Subtotal: Rp", intan_subtotal)
+
+    intan_konfirmasi = input("Konfirmasi pesanan? (Y/T): ")
+
+    if intan_konfirmasi == "Y" or intan_konfirmasi == "y":
+        for intan_i in range(len(daftar_stok)):
+            daftar_stok[intan_i] = daftar_stok[intan_i] - intan_jumlah_pesanan[intan_i]
+
+        print("Pesanan dikonfirmasi. Stok berhasil diperbarui.")
+        return intan_jumlah_pesanan, intan_subtotal, intan_total_porsi, intan_ada_es_teh, 1
+
+    else:
+        print("Pesanan dibatalkan. Stok tidak berubah.")
+        return intan_jumlah_pesanan, 0, 0, 0, 0
 
 
 def intan_cek_voucher():
