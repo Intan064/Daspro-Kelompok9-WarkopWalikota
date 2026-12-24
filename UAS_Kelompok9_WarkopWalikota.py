@@ -192,8 +192,30 @@ def nona_hitung_diskon_pajak(nona_subtotal, nona_voucher_valid, nona_ada_es_teh)
     
 
 
-def nona_laporan_harian():
-    pass
+def nona_tutup_kasir():
+    print("\n========== LAPORAN PENDAPATAN ==========")
+
+    nona_total_pendapatan = 0
+    nona_jumlah_transaksi = 0
+
+    with open("laporan_warkop_walikota.txt", "a") as nona_file:
+        pass
+
+    with open("laporan_warkop_walikota.txt", "r") as nona_file:
+        nona_baris = nona_file.readlines()
+
+    for nona_teks in nona_baris:
+        if nona_teks.startswith("TOTAL_ANGKA:"):
+            nona_angka = nona_teks.split(":")
+            nona_nilai = nona_angka[1].strip()
+
+            if nona_nilai.isdecimal():
+                nona_total_pendapatan += int(nona_nilai)
+                nona_jumlah_transaksi += 1
+
+    print("Jumlah transaksi  :", nona_jumlah_transaksi)
+    print("Total pendapatan  : Rp", nona_total_pendapatan)
+    print("========================================")
 
 
 def nona_program_kasir():
