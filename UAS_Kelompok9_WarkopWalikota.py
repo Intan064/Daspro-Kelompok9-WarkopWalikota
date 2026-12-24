@@ -118,8 +118,49 @@ def intan_cek_voucher():
     return False
 
 
-def intan_cetak_struk():
-    pass
+def intan_cetak_struk(intan_jumlah_pesanan, intan_subtotal,
+                      intan_diskon_khusus, intan_diskon_voucher,
+                      intan_pajak, intan_total_bayar):
+
+    print("\n========== STRUK WARKOP WALIKOTA ==========")
+
+    for intan_i in range(len(daftar_kode)):
+        if intan_jumlah_pesanan[intan_i] > 0:
+            print(daftar_nama_menu[intan_i],
+                  "x", intan_jumlah_pesanan[intan_i],
+                  "= Rp", daftar_harga[intan_i] * intan_jumlah_pesanan[intan_i])
+
+    print("-------------------------------------------")
+    print("Subtotal          : Rp", intan_subtotal)
+    print("Diskon khusus     : Rp", intan_diskon_khusus)
+    print("Diskon voucher    : Rp", intan_diskon_voucher)
+    print("Pajak             : Rp", intan_pajak)
+    print("-------------------------------------------")
+    print("TOTAL BAYAR       : Rp", intan_total_bayar)
+    print("===========================================")
+
+    with open("laporan_warkop_walikota.txt", "a") as intan_file:
+        intan_file.write("========== TRANSAKSI WARKOP ==========\n")
+
+        for intan_i in range(len(daftar_kode)):
+            if intan_jumlah_pesanan[intan_i] > 0:
+                intan_file.write(
+                    daftar_nama_menu[intan_i] +
+                    " x " + str(intan_jumlah_pesanan[intan_i]) +
+                    " = Rp " +
+                    str(daftar_harga[intan_i] * intan_jumlah_pesanan[intan_i]) +
+                    "\n"
+                )
+
+        intan_file.write("Subtotal: Rp " + str(intan_subtotal) + "\n")
+        intan_file.write("Diskon khusus: Rp " + str(intan_diskon_khusus) + "\n")
+        intan_file.write("Diskon voucher: Rp " + str(intan_diskon_voucher) + "\n")
+        intan_file.write("Pajak: Rp " + str(intan_pajak) + "\n")
+        intan_file.write("TOTAL_ANGKA: " + str(intan_total_bayar) + "\n")
+        intan_file.write("=====================================\n\n")
+
+    print("Transaksi berhasil disimpan ke laporan.")
+
 
 
 # BAGIAN NONA
