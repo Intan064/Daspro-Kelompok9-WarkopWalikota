@@ -174,14 +174,11 @@ def nona_hitung_diskon_pajak(nona_subtotal, nona_voucher_valid, nona_ada_es_teh)
         nona_diskon_voucher = 0
 
     nona_dasar_pajak = nona_subtotal - nona_diskon_khusus - nona_diskon_voucher
+    
+    if nona_dasar_pajak < 0:
+    nona_dasar_pajak = 0
+    
     nona_pajak_awal = int(nona_dasar_pajak * 8 / 100)
-
-    if nona_ada_es_teh == 1:
-        nona_pajak = int(nona_pajak_awal * 50 / 100)
-    else:
-        nona_pajak = nona_pajak_awal
-
-    nona_total_bayar = nona_dasar_pajak + nona_pajak
 
     return (
         nona_diskon_khusus,
