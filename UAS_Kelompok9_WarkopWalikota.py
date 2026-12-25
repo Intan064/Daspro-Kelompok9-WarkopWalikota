@@ -270,3 +270,6 @@ def nona_program_kasir():
 
         else:
             print("Pilihan tidak tersedia.")
+
+
+nona_program_kasir()
