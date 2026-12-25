@@ -110,7 +110,7 @@ def intan_proses_pesanan():
         return intan_jumlah_pesanan, 0, 0, 0, 0
 
 
-def intan_cek_voucher():
+def intan_cek_voucher(intan_kode_voucher):
     if len(intan_kode_voucher) == 8:
         if intan_kode_voucher[3] in "13579" and intan_kode_voucher[4] in "13579":
             return True
