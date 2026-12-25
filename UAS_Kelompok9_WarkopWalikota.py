@@ -223,7 +223,7 @@ def nona_program_kasir():
 
     print("========================================")
     print("       SISTEM KASIR WARKOP WALIKOTA")
-    print("              KELOMPOK 6")
+    print("              KELOMPOK 9")
     print("========================================")
 
     while nona_pilihan != "2":
