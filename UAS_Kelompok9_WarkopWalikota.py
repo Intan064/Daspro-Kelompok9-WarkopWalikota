@@ -1,5 +1,11 @@
 # SISTEM KASIR WARKOP WALIKOTA
 # KELOMPOK 9
+# Nurintan Muhidin
+# Nurfa Ain Syafitra
+
+
+
+
 
 # BAGIAN INTAN
 
