@@ -244,6 +244,7 @@ def nona_program_kasir():
         print("\n========== MENU UTAMA ==========")
         print("1. Transaksi Baru")
         print("2. Tutup Kasir")
+        print("3. lihat daftar menu")
 
         nona_pilihan = input("Pilih menu: ")
 
@@ -281,6 +282,13 @@ def nona_program_kasir():
         elif nona_pilihan == "2":
             nona_tutup_kasir()
             print("Kasir berhasil ditutup.")
+
+        elif nona_pilihan == "3":
+          print("\n========== DAFTAR MENU ==========")
+          for i in range(len(daftar_kode)):
+            print(daftar_kode[i],daftar_nama_menu[i],
+                  "Rp", daftar_harga[i],
+                  "Stok:",daftar_stok[i])
 
         else:
             print("Pilihan tidak tersedia.")
