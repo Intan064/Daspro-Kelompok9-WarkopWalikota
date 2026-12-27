@@ -100,7 +100,15 @@ def intan_proses_pesanan():
         if intan_jumlah_pesanan[intan_i] > 0:
             print(daftar_nama_menu[intan_i], "x", intan_jumlah_pesanan[intan_i])
 
+     intan_jenis_menu = 0 
+
+    for i in range(len(intan_jumlah_pesanan)):
+      if intan_jumlah_pesanan[i] > 0:
+        intan_jenis_menu = intan_jenis_menu + 1
+
+
     print("Subtotal: Rp", intan_subtotal)
+    print("jumlah jenis menu:", intan_jenis_menu)
 
     intan_konfirmasi = input("Konfirmasi pesanan? (Y/T): ")
 
